@@ -63,19 +63,19 @@ document.addEventListener('DOMContentLoaded', function() {
     const commands = [
         { text: 'whoami', delay: 33, isPrompt: false },
         { text: '', delay: 267, isPrompt: false },
-        { text: 'Justin Schofield - Cybersecurity Analyst', delay: 27, isPrompt: false, isOutput: true },
+        { text: 'Justin Schofield - Wireless Engineer', delay: 27, isPrompt: false, isOutput: true },
         { text: '', delay: 333, isPrompt: false },
-        { text: 'nmap --version', delay: 33, isPrompt: false, newLine: true },
+        { text: 'iw dev', delay: 33, isPrompt: false, newLine: true },
         { text: '', delay: 200, isPrompt: false },
-        { text: 'Nmap 7.94', delay: 27, isPrompt: false, isOutput: true },
+        { text: 'phy#0 wlan0 (managed)', delay: 27, isPrompt: false, isOutput: true },
         { text: '', delay: 333, isPrompt: false },
-        { text: 'ls education', delay: 33, isPrompt: false, newLine: true },
+        { text: 'cat focus.txt', delay: 33, isPrompt: false, newLine: true },
         { text: '', delay: 200, isPrompt: false },
-        { text: 'Master of Science in Cybersecurity and Information Assurance', delay: 27, isPrompt: false, isOutput: true },
+        { text: '802.11 wireless design | Ekahau site surveys', delay: 27, isPrompt: false, isOutput: true },
         { text: '', delay: 333, isPrompt: false },
-        { text: 'cat certifications.txt', delay: 33, isPrompt: false, newLine: true },
+        { text: 'cat verticals.txt', delay: 33, isPrompt: false, newLine: true },
         { text: '', delay: 200, isPrompt: false },
-        { text: 'SecurityX, CySA+, PenTest+, Security+, Network+, CS50', delay: 27, isPrompt: false, isOutput: true },
+        { text: 'Hospitals, universities, and schools', delay: 27, isPrompt: false, isOutput: true },
         { text: '', delay: 167, isPrompt: false }
     ];
     
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let html = '';
         if (newLine) {
             html += '<br>';
-            html += '<span class="terminal-prompt">justin@cybersecurity:~$</span>';
+            html += '<span class="terminal-prompt">justin@identity:~$</span>';
         }
         if (text.trim()) {
             // If it's output, it should be on a new line (after the command output)
@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const cmd = commands[i];
                 // Add prompt before first command
                 if (i === 0 && cmd.text && !firstCommandProcessed) {
-                    html += '<span class="terminal-prompt">justin@cybersecurity:~$</span>';
+                    html += '<span class="terminal-prompt">justin@identity:~$</span>';
                     firstCommandProcessed = true;
                 }
                 if (cmd.text) {
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (command.text) {
                 // For first command, add prompt before it
                 if (commandIndex === 0) {
-                    html += '<span class="terminal-prompt">justin@cybersecurity:~$</span>';
+                    html += '<span class="terminal-prompt">justin@identity:~$</span>';
                     const currentCmd = { ...command, text: partialText };
                     html += processText(currentCmd.text, currentCmd.isOutput, false);
                 } else {
