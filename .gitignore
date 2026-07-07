@@ -1,0 +1,15 @@
+# Reference / nested repo
+_portfolio-ref/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs & env
+*.log
+.env
+.env.*

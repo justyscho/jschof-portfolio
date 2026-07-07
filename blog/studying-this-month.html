@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What I am Studying This Month — Schofield Blog</title>
+    <meta name="description" content="Monthly study update on 802.11 protocols, design principles, and troubleshooting techniques for the CWNE path.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="blog-page blog-post-page">
+    <header class="header scrolled" id="header">
+        <nav class="nav">
+            <a href="../index.html" class="nav-logo">
+                <span class="nav-logo-name">Schofield Networks</span>
+                <span class="nav-logo-tagline">Enterprise Wireless Engineering</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../services.html">Services</a></li>
+                <li><a href="../industries.html">Industries</a></li>
+                <li><a href="../approach.html">Approach</a></li>
+                <li><a href="../credentials.html">Credentials</a></li>
+                <li><a href="../blog.html" class="active">Blog</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="../consultation.html?intent=consultation" class="nav-cta">Schedule Consultation</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <article class="post">
+            <header class="post-header reveal">
+                <a href="../blog.html" class="post-back">← All posts</a>
+                <span class="blog-tag">Study Notes</span>
+                <h1>What I am Studying This Month</h1>
+                <time datetime="2026-01-22">January 22, 2026</time>
+            </header>
+            <div class="post-body reveal">
+                <p>Monthly check-in on what I'm focused on — part accountability, part reference for anyone following the CWNE path.</p>
+                <h2>802.11ax (Wi-Fi 6/6E) deep dive</h2>
+                <p>OFDMA, BSS coloring, target wake time — these aren't buzzwords, they're design decisions. I'm spending time understanding when 6 GHz makes sense vs. 5 GHz in enterprise environments, and how to model mixed-client deployments where not every device supports the latest standard.</p>
+                <h2>Roaming optimization</h2>
+                <p>802.11k, 802.11v, and 802.11r in practice — not just the spec, but how different vendor implementations behave. Wireshark captures from real roaming events are my primary study material this month.</p>
+                <h2>Security architecture</h2>
+                <p>WPA3-Enterprise, 802.1X, and certificate management at scale. My cybersecurity background helps here, but wireless-specific attack vectors (evil twin, PMK caching attacks) need dedicated attention.</p>
+                <h2>Tools in rotation</h2>
+                <ul>
+                    <li>RF planning software — daily driver for design and survey</li>
+                    <li>Wireshark — frame analysis and roaming debug</li>
+                    <li>iPerf3 — throughput validation under load</li>
+                </ul>
+                <p>I'll update this series monthly. Follow along on the <a href="../blog.html">blog</a> or connect on <a href="https://www.linkedin.com/in/justin-schofield-a634a6330" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Schofield Networks</span>
+            <div class="footer-links"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a></div>
+            <span class="footer-copy">&copy; 2026 Schofield Networks</span>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

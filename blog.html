@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog — Schofield Wireless Engineering</title>
+    <meta name="description" content="Wireless engineering insights from Justin Schofield — CWNE journey, site survey workflows, 802.11 design, and field notes from real deployments.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="blog-page">
+    <header class="header scrolled" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-name">Schofield Networks</span>
+                <span class="nav-logo-tagline">Enterprise Wireless Engineering</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="approach.html">Approach</a></li>
+                <li><a href="credentials.html">Credentials</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="consultation.html?intent=consultation" class="nav-cta">Schedule Consultation</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="blog-hero">
+            <div class="blog-hero-inner reveal">
+                <p class="eyebrow">Wireless Journey Blog</p>
+                <h1>Insights from the field.</h1>
+                <p>Notes on my path toward CWNE — practical 802.11 design, site surveys, and lessons from the field.</p>
+            </div>
+        </section>
+
+        <section class="blog-listing">
+            <div class="blog-listing-inner">
+                <div class="blog-filters reveal" role="group" aria-label="Filter posts by category">
+                    <button class="blog-filter active" data-filter="all" type="button">All</button>
+                    <button class="blog-filter" data-filter="journey" type="button">CWNE Journey</button>
+                    <button class="blog-filter" data-filter="healthcare" type="button">Healthcare</button>
+                    <button class="blog-filter" data-filter="design" type="button">802.11 Design</button>
+                    <button class="blog-filter" data-filter="study" type="button">Study Notes</button>
+                </div>
+
+                <div class="blog-grid blog-grid-full" id="blog-grid">
+                    <article class="blog-card reveal" data-category="journey">
+                        <time datetime="2026-03-15">March 15, 2026</time>
+                        <span class="blog-tag">CWNE Journey</span>
+                        <h2><a href="blog/starting-cwne-journey.html">Starting the CWNE Journey</a></h2>
+                        <p>I am documenting my study roadmap, target milestones, and how I am balancing exam preparation with hands-on deployment work.</p>
+                        <a href="blog/starting-cwne-journey.html" class="blog-read">Read article →</a>
+                    </article>
+                    <article class="blog-card reveal" data-category="healthcare">
+                        <time datetime="2026-02-28">February 28, 2026</time>
+                        <span class="blog-tag">Healthcare</span>
+                        <h2><a href="blog/healthcare-survey-workflow.html">Site Survey Workflow in Healthcare</a></h2>
+                        <p>A repeatable process for planning, validating, and documenting wireless coverage in complex hospital environments.</p>
+                        <a href="blog/healthcare-survey-workflow.html" class="blog-read">Read article →</a>
+                    </article>
+                    <article class="blog-card reveal" data-category="design">
+                        <time datetime="2026-02-10">February 10, 2026</time>
+                        <span class="blog-tag">802.11 Design</span>
+                        <h2><a href="blog/campus-80211-design.html">802.11 Design Lessons from Campus Projects</a></h2>
+                        <p>Field observations from large university and school deployments, including RF challenges and optimization strategies.</p>
+                        <a href="blog/campus-80211-design.html" class="blog-read">Read article →</a>
+                    </article>
+                    <article class="blog-card reveal" data-category="study">
+                        <time datetime="2026-01-22">January 22, 2026</time>
+                        <span class="blog-tag">Study Notes</span>
+                        <h2><a href="blog/studying-this-month.html">What I am Studying This Month</a></h2>
+                        <p>A running update on protocols, design principles, and troubleshooting techniques I am focusing on as I work toward CWNE.</p>
+                        <a href="blog/studying-this-month.html" class="blog-read">Read article →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Schofield Networks</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <span class="footer-copy">&copy; 2026 Schofield Networks. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Schofield Networks</title>
+    <meta name="description" content="Network and wireless design, optimization, and secure infrastructure for retail, office, and specialty deployments.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="sub-page services-page">
+    <header class="header scrolled" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-name">Schofield Networks</span>
+                <span class="nav-logo-tagline">Enterprise Wireless Engineering</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="approach.html">Approach</a></li>
+                <li><a href="credentials.html">Credentials</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="consultation.html?intent=consultation" class="nav-cta">Schedule Consultation</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Immersive hero -->
+        <section class="svc-hero" data-parallax-hero>
+            <div class="svc-hero-bg">
+                <div class="svc-hero-gradient"></div>
+                <div class="svc-hero-grid" data-parallax-layer="0.012"></div>
+                <div class="svc-hero-orb svc-hero-orb-1" data-parallax-layer="0.035"></div>
+                <div class="svc-hero-orb svc-hero-orb-2" data-parallax-layer="0.02"></div>
+            </div>
+            <div class="hero-cursor-glow" id="hero-cursor-glow" aria-hidden="true"></div>
+            <div class="svc-hero-inner">
+                <p class="eyebrow reveal">What We Do</p>
+                <h1 class="reveal">Engineering Wi‑Fi that actually works.</h1>
+                <p class="svc-hero-lead reveal">Predictive design, on-site validation, and practical security — right-sized for retail, office, and specialty spaces.</p>
+                <div class="svc-hero-actions reveal">
+                    <a href="#svc-overview" class="btn-tesla btn-tesla-solid">Explore Services</a>
+                    <a href="#rf-lab" class="btn-tesla btn-tesla-ghost">Try the RF Lab</a>
+                </div>
+                <dl class="svc-hero-stats reveal">
+                    <div><dt>Core services</dt><dd><span class="stat-number" data-target="3">0</span></dd></div>
+                    <div><dt>Typical deployment</dt><dd><span class="stat-number" data-target="5">0</span>–<span class="stat-number" data-target="50">0</span> APs</dd></div>
+                    <div><dt>Direct engineer access</dt><dd>1:1</dd></div>
+                </dl>
+            </div>
+            <a href="#svc-overview" class="showcase-scroll-hint" aria-label="Scroll to services">
+                <span class="showcase-scroll-chevron"></span>
+            </a>
+        </section>
+
+        <!-- Service overview -->
+        <section class="svc-overview" id="svc-overview" aria-label="Service overview">
+            <div class="svc-overview-inner">
+                <header class="svc-overview-header reveal">
+                    <p class="eyebrow">What we deliver</p>
+                    <h2>Three ways we help.</h2>
+                    <p class="svc-overview-lead">Design, validate, and secure your wireless network — scoped for retail, office, and specialty spaces.</p>
+                </header>
+
+                <div class="svc-tabs reveal" role="tablist" aria-label="Choose a service">
+                    <button type="button" role="tab" class="svc-tab active" id="svc-tab-design" data-svc="design" aria-selected="true" aria-controls="svc-design">
+                        <span class="svc-tab-num">01</span>
+                        <span class="svc-tab-label">Wireless Design</span>
+                    </button>
+                    <button type="button" role="tab" class="svc-tab" id="svc-tab-optimize" data-svc="optimize" aria-selected="false" aria-controls="svc-optimize">
+                        <span class="svc-tab-num">02</span>
+                        <span class="svc-tab-label">Optimize &amp; Validate</span>
+                    </button>
+                    <button type="button" role="tab" class="svc-tab" id="svc-tab-secure" data-svc="secure" aria-selected="false" aria-controls="svc-secure">
+                        <span class="svc-tab-num">03</span>
+                        <span class="svc-tab-label">Secure Infrastructure</span>
+                    </button>
+                </div>
+
+                <div class="svc-panels reveal">
+                    <article role="tabpanel" class="svc-panel active" id="svc-design" data-step="design" aria-labelledby="svc-tab-design">
+                        <h3>Wireless Design</h3>
+                        <p>Predictive RF planning for your floor plan — coverage, capacity, and roaming before anything gets mounted.</p>
+                        <ul class="svc-deliverables">
+                            <li>Predictive heatmaps &amp; AP placement</li>
+                            <li>Channel, power &amp; capacity plan</li>
+                            <li>Bill of materials</li>
+                        </ul>
+                        <a href="index.html#showcase-design" class="svc-inline-link">Try the floor plan designer →</a>
+                    </article>
+
+                    <article role="tabpanel" class="svc-panel" id="svc-optimize" data-step="optimize" aria-labelledby="svc-tab-optimize" hidden>
+                        <h3>Optimize &amp; Validate</h3>
+                        <p>On-site surveys and post-install validation to eliminate dead zones, interference, and roaming issues.</p>
+                        <ul class="svc-deliverables">
+                            <li>Active &amp; passive site surveys</li>
+                            <li>Post-install validation report</li>
+                            <li>Interference &amp; roaming tuning</li>
+                        </ul>
+                    </article>
+
+                    <article role="tabpanel" class="svc-panel" id="svc-secure" data-step="secure" aria-labelledby="svc-tab-secure" hidden>
+                        <h3>Secure Infrastructure</h3>
+                        <p>Practical network security — guest Wi‑Fi, segmentation, and policies sized to your risk, not a checklist.</p>
+                        <ul class="svc-deliverables">
+                            <li>Guest &amp; staff SSID design</li>
+                            <li>VLAN &amp; IoT segmentation</li>
+                            <li>WPA3 &amp; firewall guidance</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- RF Lab -->
+        <section id="rf-lab" class="svc-lab">
+            <div class="svc-lab-glow" aria-hidden="true"></div>
+            <div class="svc-lab-inner">
+                <div class="svc-lab-header reveal">
+                    <p class="eyebrow">Interactive Lab</p>
+                    <h2>Place APs. Watch coverage respond.</h2>
+                    <p class="svc-lab-desc">Real-time predictive heatmaps with channel planning, SNR analysis, and capacity modeling — the same workflow modern cloud planners use.</p>
+                </div>
+                <div class="svc-lab-workspace reveal">
+                    <div class="svc-lab-canvas-wrap" id="svc-lab-canvas-wrap">
+                        <canvas id="rf-canvas" width="640" height="400" aria-label="Interactive RF coverage simulator"></canvas>
+                        <div class="svc-lab-scanline" aria-hidden="true"></div>
+                        <div class="rf-lab-overlay">
+                            <span class="rf-stat"><strong id="rf-ap-count">0</strong> APs</span>
+                            <span class="rf-stat"><strong id="rf-cov24">—</strong> 2.4 GHz</span>
+                            <span class="rf-stat"><strong id="rf-cov5">—</strong> 5 GHz</span>
+                            <span class="rf-stat rf-stat-score"><strong id="rf-grade">—</strong> Score</span>
+                        </div>
+                        <div class="rf-lab-readout" id="rf-lab-readout" hidden>
+                            <span id="rf-readout-24">2.4: — dBm</span>
+                            <span id="rf-readout-5">5: — dBm</span>
+                            <span id="rf-readout-walls" class="rf-readout-walls">—</span>
+                        </div>
+                    </div>
+                    <div class="svc-lab-side">
+                        <div class="rf-lab-settings">
+                            <span class="rf-lab-label">Heatmap mode</span>
+                            <div class="rf-heat-toggle" role="group" aria-label="Heatmap visualization mode">
+                                <button type="button" class="rf-heat-mode active" data-rf-heat="rssi">RSSI</button>
+                                <button type="button" class="rf-heat-mode" data-rf-heat="snr">SNR</button>
+                                <button type="button" class="rf-heat-mode" data-rf-heat="cci">Co-channel</button>
+                                <button type="button" class="rf-heat-mode" data-rf-heat="capacity">Capacity</button>
+                            </div>
+
+                            <span class="rf-lab-label">Band view</span>
+                            <div class="rf-band-toggle" role="group" aria-label="Frequency band">
+                                <button type="button" class="rf-band active" data-rf-band="2.4">2.4 GHz</button>
+                                <button type="button" class="rf-band" data-rf-band="5">5 GHz</button>
+                                <button type="button" class="rf-band" data-rf-band="both">Both</button>
+                            </div>
+
+                            <span class="rf-lab-label">Tool</span>
+                            <div class="rf-tool-row">
+                                <button type="button" class="rf-tool-btn active" data-rf-tool="ap" id="rf-tool-ap">Place AP</button>
+                                <button type="button" class="rf-tool-btn" data-rf-tool="wall" id="rf-tool-wall">Draw Wall</button>
+                                <button type="button" class="rf-tool-btn" data-rf-tool="erase" id="rf-tool-erase">Erase</button>
+                            </div>
+
+                            <label class="rf-lab-label" for="rf-wall-material">Wall material</label>
+                            <select class="rf-lab-select" id="rf-wall-material" aria-label="Wall material">
+                                <option value="glass">Glass (3 / 4.5 dB)</option>
+                                <option value="drywall">Drywall (5 / 7 dB)</option>
+                                <option value="wood">Wood / Door (4 / 6 dB)</option>
+                                <option value="brick">Brick (10 / 13 dB)</option>
+                                <option value="concrete">Concrete (16 / 20 dB)</option>
+                                <option value="metal">Metal (22 / 26 dB)</option>
+                            </select>
+                            <p class="rf-lab-material-note" id="rf-material-note">Room walls + new segments use this material.</p>
+
+                            <span class="rf-lab-label">AP power (dBm)</span>
+                            <div class="rf-power-row">
+                                <label>2.4 <input type="number" id="rf-tx24" min="1" max="23" value="14" aria-label="2.4 GHz power"></label>
+                                <label>5 <input type="number" id="rf-tx5" min="1" max="23" value="11" aria-label="5 GHz power"></label>
+                            </div>
+
+                            <label class="rf-lab-label" for="rf-clients-target">Clients per AP target</label>
+                            <input type="number" class="rf-lab-input" id="rf-clients-target" min="5" max="80" value="25" aria-label="Target clients per access point">
+
+                            <div class="rf-design-score" id="rf-design-score">
+                                <div class="rf-score-header">
+                                    <strong id="rf-score-grade">—</strong>
+                                    <span>Design health</span>
+                                </div>
+                                <dl class="rf-score-stats">
+                                    <div><dt>Coverage pass</dt><dd id="rf-score-pass">—</dd></div>
+                                    <div><dt>Co-channel conflicts</dt><dd id="rf-score-cci">—</dd></div>
+                                    <div><dt>AP overlap</dt><dd id="rf-score-overlap">—</dd></div>
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="svc-lab-actions">
+                            <button class="btn btn-secondary svc-lab-btn" id="rf-add-ap" type="button">
+                                <span class="svc-lab-btn-icon">+</span> Add Access Point
+                            </button>
+                            <button class="btn btn-secondary svc-lab-btn" id="rf-suggest-aps" type="button">Suggest APs</button>
+                            <button class="btn btn-secondary svc-lab-btn" id="rf-auto-channels" type="button">Auto Channels</button>
+                            <button class="btn btn-secondary svc-lab-btn" id="rf-clear" type="button">Reset Lab</button>
+                        </div>
+                        <p class="rf-lab-hint" id="rf-lab-hint">Place APs and draw walls — heatmaps update live as you move access points.</p>
+                        <a href="index.html#showcase-design" class="svc-lab-full">Open full floor plan designer →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process strip -->
+        <section class="svc-process reveal">
+            <p class="eyebrow">How it works</p>
+            <h2>From plan to proof.</h2>
+            <ol class="svc-process-track">
+                <li class="svc-process-step">
+                    <span class="svc-process-dot"></span>
+                    <strong>Discover</strong>
+                    <span>Scope, floor plan, constraints</span>
+                </li>
+                <li class="svc-process-step">
+                    <span class="svc-process-dot"></span>
+                    <strong>Design</strong>
+                    <span>Predictive model &amp; BOM</span>
+                </li>
+                <li class="svc-process-step">
+                    <span class="svc-process-dot"></span>
+                    <strong>Deploy</strong>
+                    <span>Install support &amp; config</span>
+                </li>
+                <li class="svc-process-step">
+                    <span class="svc-process-dot"></span>
+                    <strong>Validate</strong>
+                    <span>Survey, tune, sign-off</span>
+                </li>
+            </ol>
+        </section>
+
+        <section class="page-cta">
+            <div class="page-cta-inner reveal">
+                <h2>Ready to get started?</h2>
+                <p>Tell us about your space and we'll figure out the right scope together.</p>
+                <a href="consultation.html?intent=project" class="btn btn-primary">Start a Project</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Schofield Networks</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="industries.html">Industries</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <span class="footer-copy">&copy; 2026 Schofield Networks. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

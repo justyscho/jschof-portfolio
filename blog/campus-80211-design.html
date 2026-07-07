@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>802.11 Design Lessons from Campus Projects — Schofield Blog</title>
+    <meta name="description" content="Field observations from university and school wireless deployments — density, RF challenges, and optimization.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="blog-page blog-post-page">
+    <header class="header scrolled" id="header">
+        <nav class="nav">
+            <a href="../index.html" class="nav-logo">
+                <span class="nav-logo-name">Schofield Networks</span>
+                <span class="nav-logo-tagline">Enterprise Wireless Engineering</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../services.html">Services</a></li>
+                <li><a href="../industries.html">Industries</a></li>
+                <li><a href="../approach.html">Approach</a></li>
+                <li><a href="../credentials.html">Credentials</a></li>
+                <li><a href="../blog.html" class="active">Blog</a></li>
+                <li><a href="../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="../consultation.html?intent=consultation" class="nav-cta">Schedule Consultation</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <article class="post">
+            <header class="post-header reveal">
+                <a href="../blog.html" class="post-back">← All posts</a>
+                <span class="blog-tag">802.11 Design</span>
+                <h1>802.11 Design Lessons from Campus Projects</h1>
+                <time datetime="2026-02-10">February 10, 2026</time>
+            </header>
+            <div class="post-body reveal">
+                <p>Campus Wi-Fi is a density problem disguised as a coverage problem. Lecture halls with 300 students, each carrying a phone, laptop, and tablet, will crush a design that only accounts for square footage. Here are the lessons that changed how I approach education deployments.</p>
+                <h2>Density beats coverage</h2>
+                <p>The classic mistake is designing for -65 dBm everywhere without modeling client count per AP. In a stadium-style lecture hall, I plan for 50–80 clients per radio, sometimes fewer depending on application mix. That often means more APs with lower transmit power — counterintuitive, but essential for airtime fairness.</p>
+                <h2>High ceilings are RF traps</h2>
+                <p>University auditoriums with 30-foot ceilings create reflection and delay spread issues. AP placement at catwalk level or using directional antennas prevents energy from pooling at the ceiling where nobody sits.</p>
+                <h2>Roaming is the real user experience</h2>
+                <p>Students don't complain about dBm — they complain about dropped video calls while walking between buildings. Proper cell sizing, 802.11k/v/r, and consistent SSID design across buildings matter more than peak throughput numbers.</p>
+                <h2>Validation under load</h2>
+                <p>Survey during off-hours and you'll miss the picture. Whenever possible, I validate during peak class transitions — that's when the design actually gets tested.</p>
+                <p>These principles apply beyond education, but campus environments surface them faster than almost anywhere else. More design notes coming in future posts.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Schofield Networks</span>
+            <div class="footer-links"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a></div>
+            <span class="footer-copy">&copy; 2026 Schofield Networks</span>
+        </div>
+    </footer>
+    <script src="../script.js"></script>
+</body>
+</html>

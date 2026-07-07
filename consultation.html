@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Inquiry — Schofield Networks</title>
+    <meta name="description" content="Tell us about your network or wireless project. Schofield Networks will review your inquiry and follow up directly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="consultation-page">
+    <header class="header scrolled" id="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-logo">
+                <span class="nav-logo-name">Schofield Networks</span>
+                <span class="nav-logo-tagline">Enterprise Wireless Engineering</span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="services.html">Services</a></li>
+                <li><a href="industries.html">Industries</a></li>
+                <li><a href="approach.html">Approach</a></li>
+                <li><a href="credentials.html">Credentials</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="consultation.html" class="nav-cta active">Schedule Consultation</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="consultation-main">
+        <div class="consultation-wrap">
+            <!-- Success state -->
+            <div class="consultation-success" id="consultation-success" hidden>
+                <div class="consultation-success-inner">
+                    <span class="consultation-success-icon" aria-hidden="true">✓</span>
+                    <h1>Inquiry received.</h1>
+                    <p>Thanks for reaching out. Justin will review your details and follow up at the email you provided — usually within one business day.</p>
+                    <a href="index.html" class="btn btn-primary consultation-submit">Back to home</a>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="consultation-form-shell" id="consultation-form-shell">
+                <header class="consultation-header">
+                    <p class="eyebrow">Project inquiry</p>
+                    <h1 id="consultation-heading">Tell us what you're working on.</h1>
+                    <p class="consultation-intro">A few quick questions so we know how to help before we connect. Takes about 3 minutes.</p>
+                </header>
+
+                <div class="consultation-progress" aria-label="Form progress">
+                    <div class="consultation-progress-step active" data-step-indicator="1">
+                        <span class="progress-num">1</span>
+                        <span class="progress-label">Contact</span>
+                    </div>
+                    <div class="consultation-progress-line"></div>
+                    <div class="consultation-progress-step" data-step-indicator="2">
+                        <span class="progress-num">2</span>
+                        <span class="progress-label">Your space</span>
+                    </div>
+                    <div class="consultation-progress-line"></div>
+                    <div class="consultation-progress-step" data-step-indicator="3">
+                        <span class="progress-num">3</span>
+                        <span class="progress-label">Details</span>
+                    </div>
+                </div>
+
+                <form
+                    id="consultation-form"
+                    class="consultation-form"
+                    action="https://formsubmit.co/Justinschofield19@gmail.com"
+                    method="POST"
+                    novalidate
+                >
+                    <input type="hidden" name="_subject" value="New inquiry — Schofield Networks">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="inquiry_type" id="inquiry-type" value="consultation">
+
+                    <!-- Step 1: Contact -->
+                    <fieldset class="consultation-step active" data-step="1">
+                        <legend class="sr-only">Your contact information</legend>
+                        <h2 class="consultation-step-title">How can we reach you?</h2>
+
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span class="form-label">Full name <em>*</em></span>
+                                <input type="text" name="name" required autocomplete="name" placeholder="Jane Smith">
+                            </label>
+                        </div>
+
+                        <div class="form-row form-row-split">
+                            <label class="form-field">
+                                <span class="form-label">Email <em>*</em></span>
+                                <input type="email" name="email" required autocomplete="email" placeholder="you@company.com">
+                            </label>
+                            <label class="form-field">
+                                <span class="form-label">Phone <em>*</em></span>
+                                <input type="tel" name="phone" required autocomplete="tel" placeholder="(801) 555-0123">
+                            </label>
+                        </div>
+
+                        <div class="consultation-actions">
+                            <button type="button" class="btn btn-primary consultation-next">Continue</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- Step 2: Space & scope -->
+                    <fieldset class="consultation-step" data-step="2">
+                        <legend class="sr-only">About your space</legend>
+                        <h2 class="consultation-step-title">What kind of project is this?</h2>
+
+                        <div class="form-row">
+                            <span class="form-label">Type of space <em>*</em></span>
+                            <div class="form-chip-group" role="group" aria-label="Type of space">
+                                <label class="form-chip"><input type="radio" name="space_type" value="Retail" required><span>Retail</span></label>
+                                <label class="form-chip"><input type="radio" name="space_type" value="Office"><span>Office</span></label>
+                                <label class="form-chip"><input type="radio" name="space_type" value="Restaurant / Hospitality"><span>Restaurant / Hospitality</span></label>
+                                <label class="form-chip"><input type="radio" name="space_type" value="Warehouse / Mixed-use"><span>Warehouse / Mixed-use</span></label>
+                                <label class="form-chip"><input type="radio" name="space_type" value="Other"><span>Other</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <span class="form-label">What do you need help with? <em>*</em></span>
+                            <div class="form-chip-group" role="group" aria-label="Project type">
+                                <label class="form-chip"><input type="radio" name="project_type" value="New deployment" required><span>New deployment</span></label>
+                                <label class="form-chip"><input type="radio" name="project_type" value="Upgrade / expansion"><span>Upgrade / expansion</span></label>
+                                <label class="form-chip"><input type="radio" name="project_type" value="Troubleshooting"><span>Troubleshooting</span></label>
+                                <label class="form-chip"><input type="radio" name="project_type" value="Not sure yet"><span>Not sure yet</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-row form-row-split">
+                            <label class="form-field">
+                                <span class="form-label">Approx. square footage</span>
+                                <select name="sq_footage">
+                                    <option value="">Select range</option>
+                                    <option value="Under 2,000 sq ft">Under 2,000 sq ft</option>
+                                    <option value="2,000 – 5,000 sq ft">2,000 – 5,000 sq ft</option>
+                                    <option value="5,000 – 15,000 sq ft">5,000 – 15,000 sq ft</option>
+                                    <option value="15,000+ sq ft">15,000+ sq ft</option>
+                                    <option value="Not sure">Not sure</option>
+                                </select>
+                            </label>
+                            <label class="form-field">
+                                <span class="form-label">Estimated AP count</span>
+                                <select name="ap_count">
+                                    <option value="">Select range</option>
+                                    <option value="1 – 5">1 – 5</option>
+                                    <option value="5 – 15">5 – 15</option>
+                                    <option value="15 – 30">15 – 30</option>
+                                    <option value="30 – 50">30 – 50</option>
+                                    <option value="Not sure">Not sure</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <span class="form-label">Timeline <em>*</em></span>
+                            <div class="form-chip-group" role="group" aria-label="Timeline">
+                                <label class="form-chip"><input type="radio" name="timeline" value="ASAP" required><span>ASAP</span></label>
+                                <label class="form-chip"><input type="radio" name="timeline" value="1 – 3 months"><span>1 – 3 months</span></label>
+                                <label class="form-chip"><input type="radio" name="timeline" value="3 – 6 months"><span>3 – 6 months</span></label>
+                                <label class="form-chip"><input type="radio" name="timeline" value="Just exploring"><span>Just exploring</span></label>
+                            </div>
+                        </div>
+
+                        <div class="consultation-actions">
+                            <button type="button" class="btn btn-secondary consultation-back">Back</button>
+                            <button type="button" class="btn btn-primary consultation-next">Continue</button>
+                        </div>
+                    </fieldset>
+
+                    <!-- Step 3: Details -->
+                    <fieldset class="consultation-step" data-step="3">
+                        <legend class="sr-only">Project details</legend>
+                        <h2 class="consultation-step-title">Help us understand the situation.</h2>
+
+                        <div class="form-row">
+                            <span class="form-label">What's going on today? <em>*</em></span>
+                            <p class="form-hint">Select all that apply.</p>
+                            <div class="form-check-group">
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="Dead zones / poor coverage"><span>Dead zones / poor coverage</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="Guest or customer Wi-Fi"><span>Guest or customer Wi-Fi</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="POS or payment systems"><span>POS or payment systems</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="New location build-out"><span>New location build-out</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="Security / segmentation"><span>Security / segmentation</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="Replacing existing gear"><span>Replacing existing gear</span></label>
+                                <label class="form-check"><input type="checkbox" name="pain_points" value="Other"><span>Other</span></label>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span class="form-label">Describe your project <em>*</em></span>
+                                <p class="form-hint">Floor layout, number of locations, current equipment, or anything else that's useful.</p>
+                                <textarea name="description" required rows="5" placeholder="We're opening a second retail location and need Wi-Fi for staff, POS, and guest access…"></textarea>
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span class="form-label">Location(s)</span>
+                                <input type="text" name="location" placeholder="City, state — or multiple sites">
+                            </label>
+                        </div>
+
+                        <div class="form-row">
+                            <label class="form-field">
+                                <span class="form-label">Anything else?</span>
+                                <textarea name="additional_notes" rows="3" placeholder="Preferred call times, budget range, existing vendor…"></textarea>
+                            </label>
+                        </div>
+
+                        <p class="form-disclaimer">By submitting, you agree to be contacted about your inquiry. We don't share your information.</p>
+
+                        <div class="consultation-actions">
+                            <button type="button" class="btn btn-secondary consultation-back">Back</button>
+                            <button type="submit" class="btn btn-primary consultation-submit">Submit inquiry</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">Schofield Networks</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <span class="footer-copy">&copy; 2026 Schofield Networks. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
