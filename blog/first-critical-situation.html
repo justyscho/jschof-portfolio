@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Critical Situation in Healthcare Wireless — Justin Schofield</title>
+    <meta name="description" content="Field notes from a one-day hospital assessment: co-channel interference, spectrum analysis, and what I learned walking critical care floors for the first time.">
+    <meta name="author" content="Justin Schofield">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="My First Critical Situation in Healthcare Wireless">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f3ec'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231b1a17' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230f5c55'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=20261013">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <div class="site-id">
+                <a href="../index.html" class="site-name"><svg class="site-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle class="site-mark-dot" cx="16" cy="16" r="3.2"/></svg>Justin Schofield</a>
+                <p class="site-tag">Wireless engineering · Salt Lake City, Utah</p>
+            </div>
+            <nav class="site-nav" aria-label="Main">
+                <a href="../blog.html" aria-current="page">Field notes</a>
+                <a href="../index.html#rf-lab">RF Lab</a>
+                <a href="../credentials.html">Credentials</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <article class="post">
+            <a href="../blog.html" class="post-back">← All notes</a>
+            <header class="post-header">
+                <p class="label"><time datetime="2026-07-08">July 8, 2026</time> · Healthcare</p>
+                <h1>My First Critical Situation in Healthcare Wireless</h1>
+            </header>
+            <div class="post-body">
+                <p>Early in my wireless engineering career, I joined a senior colleague for a one-day assessment at a large academic medical center in California. I was still finding my footing in the role — roughly two months in — and this trip would become one of the most intense learning experiences I have had so far.</p>
+
+                <p>I remember waking up around 3:30 AM with a knot of anticipation, running through the survey plan in my head: critical care units, imaging suites, the NICU, and orthopedic ICU — each with its own access rules, foot traffic, and tolerance for downtime. I did not sleep much that night.</p>
+
+                <p>We met in the hotel lobby at 5:00 AM and walked the short distance to the hospital. By 6:00 AM our escort had arrived, and we checked in with the onsite IT team before loading floor plans into Ekahau and preparing our Sidekick 2 units for the day.</p>
+
+                <h2>Into the hospital environment</h2>
+                <p>We started on the fourth floor and stepped immediately into the pace of a working hospital — staff in motion, patients in corridors, and visitors navigating a building that never really slows down. I had expected busy hallways; I had not fully appreciated how much that environment would shape every survey decision we made.</p>
+
+                <p>We had one day on site. Data collection had to be accurate, efficient, and focused — no redundant walks, no guesswork.</p>
+
+                <h2>What we found on the RF side</h2>
+                <p>The existing design leaned heavily on 2.4 GHz. Co-channel interference on the non-overlapping channels — 1, 6, and 11 — was widespread. Patient-room devices added to the noise floor: wireless cameras and Bluetooth peripherals pushed utilization higher than a predictive model alone would suggest.</p>
+
+                <p>On 5 GHz, the deployment used a 20 MHz channel plan across the available spectrum, which was the right channel width for density — but co-channel interference still appeared, especially around commonly defaulted channels such as 36 and 100. In several areas, transmit power was set higher than necessary, which can hide placement problems until you walk the floor with a spectrum analyzer in hand.</p>
+
+                <p>My colleague gathered survey data and synced heatmaps through the cloud so I could review captures in parallel. On the inpatient floors, the walk data showed APs clustered along corridors while adjacent patient rooms fell into weaker coverage zones — a pattern that is easy to miss if you only validate from the hallway:</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/crit-sit-2.png" width="1192" height="952" alt="Ekahau heatmap on an inpatient floor plan showing access point placement, survey paths, and coverage gaps near patient rooms" loading="lazy">
+                    <figcaption>Inpatient floor survey — corridor-heavy AP placement with coverage falling off inside patient rooms and adjacent clinical spaces.</figcaption>
+                </figure>
+
+                <p>I carried a spectrum analyzer for spot checks whenever utilization spiked. One stand-out source was a portable wireless patient-monitoring camera saturating much of the 2.4 GHz band in its vicinity:</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/crit-sit-1.png" width="2048" height="1412" alt="Spectrum analyzer showing high 2.4 GHz channel utilization from a wireless patient monitoring device" loading="lazy">
+                    <figcaption>2.4 GHz spectrum capture — elevated utilization from a wireless patient-monitoring camera in a clinical area.</figcaption>
+                </figure>
+
+                <p>After several hours in the main tower, we moved to a separate surgical suite outside the primary building. There we documented asymmetric configurations, access points concentrated in corridors with weaker in-room coverage, elevated 5 GHz transmit power, and the same 2.4 GHz co-channel patterns repeated in spaces where reliability matters most — including areas adjacent to operating rooms.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/crit-sit-3.png" width="1675" height="737" alt="Ekahau co-channel interference heatmap of a surgical suite floor plan showing elevated CCI across operating and support areas" loading="lazy">
+                    <figcaption>Surgical suite survey — co-channel interference heatmap across the operating center, with heavy overlap on default 5 GHz channel assignments.</figcaption>
+                </figure>
+
+                <p>In those zones, clinical staff depend on voice-grade Wi-Fi rather than personal cell phones. Seeing heavy 2.4 GHz contention that close to critical workflows drove home why survey discipline matters. The heatmap is only as honest as the walk paths and the time you spend in the rooms people actually use.</p>
+
+                <h2>How the situation de-escalated</h2>
+                <p>Pressure eased once we moved from field notes to a structured report: clear findings, spectrum evidence, and prioritized recommendations the onsite team could act on. My colleague’s experience showed in how the data was captured and presented — every claim backed by survey output, not opinion.</p>
+
+                <p>I left with a sharper respect for hospital RF — not because the environment was simple, but because it was exactly the kind of complexity that rewards methodical survey work and calm execution under time pressure.</p>
+
+                <p>That assessment was the first of several healthcare wireless engagements I expect to be part of. More than any lab exercise, it taught me that walking the floors — with patience and attention to the people moving through them — is as important as reading the colors on a heatmap.</p>
+
+                <p class="post-disclaimer"><em>Details from this engagement have been generalized to protect client confidentiality. No employer, facility, or vendor is named.</em></p>
+
+                <p>Questions about hospital wireless surveys or RF troubleshooting? <a href="../contact.html">Get in touch</a>.</p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>© 2026 Justin Schofield. A personal site. Views are my own and do not represent any employer, past or present.</p>
+            <nav aria-label="Footer">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Field notes</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

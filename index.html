@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justin Schofield — Wireless field notes</title>
+    <meta name="description" content="A personal notebook on 802.11 design and site surveys, with a small RF lab you can try in the browser. By Justin Schofield, a wireless engineer in Salt Lake City.">
+    <meta name="author" content="Justin Schofield">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Justin Schofield — Wireless field notes">
+    <meta property="og:description" content="A personal notebook on 802.11 design and site surveys, with a small RF lab you can try in the browser.">
+    <meta property="og:url" content="https://justinschofield.com">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f3ec'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231b1a17' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230f5c55'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20261019">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <div class="site-id">
+                <a href="index.html" class="site-name"><svg class="site-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle class="site-mark-dot" cx="16" cy="16" r="3.2"/></svg>Justin Schofield</a>
+                <p class="site-tag">Wireless engineering · Salt Lake City, Utah</p>
+            </div>
+            <nav class="site-nav" aria-label="Main">
+                <a href="blog.html">Field notes</a>
+                <a href="#rf-lab">RF Lab</a>
+                <a href="credentials.html">Credentials</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <svg class="hero-mark" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+                <circle class="hero-ring" cx="200" cy="200" r="48"/>
+                <circle class="hero-ring" cx="200" cy="200" r="96"/>
+                <circle class="hero-ring" cx="200" cy="200" r="144"/>
+                <circle class="hero-ring" cx="200" cy="200" r="192"/>
+                <circle class="hero-wave" cx="200" cy="200" r="192"/>
+                <circle class="hero-wave hero-wave-2" cx="200" cy="200" r="192"/>
+                <circle class="hero-wave hero-wave-3" cx="200" cy="200" r="192"/>
+                <circle class="hero-glow" cx="200" cy="200" r="7"/>
+                <circle class="hero-dot" cx="200" cy="200" r="6"/>
+            </svg>
+            <div class="hero-text">
+                <h1>Wireless field notes</h1>
+                <p class="hero-lead">I'm Justin Schofield, a wireless engineer. This is my personal notebook: field notes on 802.11 design and site surveys, and a small RF lab you can try in the browser.</p>
+                <div class="hero-actions">
+                    <a class="cta cta-solid" href="#rf-lab">Try the RF Lab</a>
+                    <a class="cta cta-ghost" href="blog.html">Read field notes</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="notes">
+            <p class="label">01 — Field notes</p>
+            <div class="section-body">
+                <ul class="rows">
+                    <li class="row">
+                        <div class="row-side">
+                            <time class="row-meta" datetime="2026-07-08">July 8, 2026</time>
+                            <a class="post-thumb" href="blog/first-critical-situation.html" tabindex="-1" aria-hidden="true"><img src="images/blog/crit-sit-2.png" width="1192" height="952" alt="" loading="lazy"></a>
+                        </div>
+                        <div>
+                            <h3><a href="blog/first-critical-situation.html">My First Critical Situation in Healthcare Wireless</a></h3>
+                            <p>Field notes from a one-day hospital assessment: co-channel interference, spectrum analysis, and what I learned walking critical care floors for the first time.</p>
+                            <a class="more" href="blog/first-critical-situation.html">Read the note →</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section section--wide" id="rf-lab">
+            <div class="lab-head">
+                <p class="label">02 — RF Lab</p>
+                <div class="prose">
+                    <h2>Place a router. Watch the coverage change.</h2>
+                    <p class="muted">A sample home with a predicted Wi-Fi heatmap. Drag the router to another room, add a second access point, or change what the walls are made of, and see how the signal reaches each room.</p>
+                </div>
+            </div>
+
+            <div class="lab">
+                <div>
+                    <div class="lab-canvas-wrap">
+                        <canvas id="rf-canvas" width="640" height="400" aria-label="Interactive Wi-Fi coverage simulator on a sample home floor plan"></canvas>
+                        <div class="lab-readout" id="rf-lab-readout" hidden>
+                            <span id="rf-readout-24"></span>
+                            <span id="rf-readout-5"></span>
+                            <span id="rf-readout-walls"></span>
+                        </div>
+                    </div>
+                    <dl class="lab-stats">
+                        <div><dt>APs</dt><dd id="rf-ap-count">0</dd></div>
+                        <div><dt>2.4 GHz</dt><dd id="rf-cov24">—</dd></div>
+                        <div><dt>5 GHz</dt><dd id="rf-cov5">—</dd></div>
+                        <div><dt>Score</dt><dd id="rf-grade">—</dd></div>
+                    </dl>
+                    <p class="lab-note">The 2.4 GHz and 5 GHz figures are the share of the home with a strong signal (−67 dBm or better). This is a simplified log-distance model for learning and exploring. It is not a substitute for a real survey.</p>
+                </div>
+
+                <div class="lab-side">
+                    <div class="lab-field">
+                        <span>Heatmap</span>
+                        <div class="seg" role="group" aria-label="Heatmap mode">
+                            <button type="button" class="active" data-rf-heat="rssi">RSSI</button>
+                            <button type="button" data-rf-heat="snr">SNR</button>
+                            <button type="button" data-rf-heat="cci">Co-channel</button>
+                            <button type="button" data-rf-heat="capacity">Capacity</button>
+                        </div>
+                    </div>
+
+                    <div class="lab-field">
+                        <span>Band</span>
+                        <div class="seg" role="group" aria-label="Frequency band">
+                            <button type="button" class="active" data-rf-band="2.4">2.4 GHz</button>
+                            <button type="button" data-rf-band="5">5 GHz</button>
+                            <button type="button" data-rf-band="both">Both</button>
+                        </div>
+                    </div>
+
+                    <div class="lab-field">
+                        <span>Tool</span>
+                        <div class="seg" role="group" aria-label="Tool">
+                            <button type="button" class="active" data-rf-tool="ap">Place AP</button>
+                            <button type="button" data-rf-tool="wall">Draw wall</button>
+                            <button type="button" data-rf-tool="erase">Erase</button>
+                        </div>
+                    </div>
+
+                    <div class="lab-field">
+                        <label for="rf-wall-material">Wall material (2.4 / 5 GHz loss)</label>
+                        <select id="rf-wall-material">
+                            <option value="glass">Glass (3 / 4.5 dB)</option>
+                            <option value="drywall" selected>Drywall (5 / 7 dB)</option>
+                            <option value="wood">Wood / door (4 / 6 dB)</option>
+                            <option value="brick">Brick (10 / 13 dB)</option>
+                            <option value="concrete">Concrete (16 / 20 dB)</option>
+                            <option value="metal">Metal (22 / 26 dB)</option>
+                        </select>
+                    </div>
+
+                    <div class="lab-inline">
+                        <label>2.4 GHz dBm <input type="number" id="rf-tx24" min="1" max="23" value="14"></label>
+                        <label>5 GHz dBm <input type="number" id="rf-tx5" min="1" max="23" value="11"></label>
+                        <label>Clients / AP <input type="number" id="rf-clients-target" min="5" max="80" value="25"></label>
+                    </div>
+
+                    <dl class="lab-score">
+                        <div><dt>Coverage</dt><dd id="rf-score-pass">—</dd></div>
+                        <div><dt>Co-channel conflicts</dt><dd id="rf-score-cci">—</dd></div>
+                        <div><dt>AP overlap</dt><dd id="rf-score-overlap">—</dd></div>
+                    </dl>
+
+                    <div class="lab-actions">
+                        <button class="btn" id="rf-suggest-aps" type="button">Suggest APs</button>
+                        <button class="btn" id="rf-auto-channels" type="button">Auto channels</button>
+                        <button class="btn" id="rf-clear" type="button">Reset</button>
+                    </div>
+
+                    <p class="lab-hint" id="rf-lab-hint" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about">
+            <p class="label">03 — About</p>
+            <div class="section-body">
+                <div class="prose">
+                    <p>I came to wireless by way of cybersecurity and network engineering. These days most of my time goes to wireless design, site surveys and troubleshooting.</p>
+                    <p>I write here to work out what I'm learning and to share it with people on the same path.</p>
+                </div>
+                <dl class="pairs">
+                    <div>
+                        <dt>Focus</dt>
+                        <dd>802.11 design, site surveys, predictive RF modeling, WPA3 and segmentation</dd>
+                    </div>
+                    <div>
+                        <dt>Environments</dt>
+                        <dd>Healthcare, campus and education</dd>
+                    </div>
+                    <div>
+                        <dt>Toolkit</dt>
+                        <dd>Ekahau, Wireshark, Nmap, Nessus, Python, PowerShell</dd>
+                    </div>
+                    <div>
+                        <dt>Background</dt>
+                        <dd>M.S. and B.S. in Cybersecurity, CWNA. <a href="credentials.html">Full credentials</a></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <p class="label">04 — Experience</p>
+            <div class="section-body">
+                <ul class="rows">
+                    <li class="row">
+                        <span class="row-meta">2026 — Present</span>
+                        <div>
+                            <h3>Wireless Engineer</h3>
+                            <p class="row-org">Stryker · Salt Lake City, UT</p>
+                            <p>Wireless network design, site surveys and troubleshooting.</p>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <span class="row-meta">2022 — Present</span>
+                        <div>
+                            <h3>Medical Device Security Specialist</h3>
+                            <p class="row-org">NarcBox · Salt Lake City, UT</p>
+                            <p>Hardware assembly, QA and access control for DEA-compliant medical storage.</p>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <span class="row-meta">2023 — 2025</span>
+                        <div>
+                            <h3>Sales Consultant</h3>
+                            <p class="row-org">Curated · Remote</p>
+                            <p>Technical gear recommendations and e-commerce consultation.</p>
+                        </div>
+                    </li>
+                    <li class="row">
+                        <span class="row-meta">2017 — 2022</span>
+                        <div>
+                            <h3>Gearhead</h3>
+                            <p class="row-org">Backcountry · West Valley City, UT</p>
+                            <p>Technical product advice and customer service across outdoor gear.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="hello">
+            <p class="label">05 — Say hello</p>
+            <div class="section-body prose">
+                <h2>Happy to talk shop.</h2>
+                <p class="muted">Survey method, 802.11 design, studying for the CWNA, or a talk at a meetup or user group.</p>
+                <p><a href="contact.html">Get in touch →</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>© 2026 Justin Schofield. A personal site. Views are my own and do not represent any employer, past or present.</p>
+            <nav aria-label="Footer">
+                <a href="blog.html">Field notes</a>
+                <a href="credentials.html">Credentials</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="rf-lab.js?v=20261013"></script>
+</body>
+</html>
