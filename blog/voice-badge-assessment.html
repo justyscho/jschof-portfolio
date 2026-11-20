@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Channel Bonding Limited Voice Performance — Justin Schofield</title>
+    <meta name="description" content="Field notes from a hospital voice-badge assessment where 40 MHz channel bonding on an eight-channel 5 GHz plan reduced available airtime.">
+    <meta name="author" content="Justin Schofield">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="How Channel Bonding Limited Voice Performance">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f3ec'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%231b1a17' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%230f5c55'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css?v=20261019">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap">
+            <div class="site-id">
+                <a href="../index.html" class="site-name"><svg class="site-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="16" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle class="site-mark-dot" cx="16" cy="16" r="3.2"/></svg>Justin Schofield</a>
+                <p class="site-tag">Wireless engineering · Salt Lake City, Utah</p>
+            </div>
+            <nav class="site-nav" aria-label="Main">
+                <a href="../blog.html" aria-current="page">Field notes</a>
+                <a href="../index.html#rf-lab">RF Lab</a>
+                <a href="../credentials.html">Credentials</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <article class="post">
+            <a href="../blog.html" class="post-back">← All notes</a>
+            <header class="post-header">
+                <p class="label"><time datetime="2026-10-02">October 2, 2026</time> · Healthcare</p>
+                <h1>How Channel Bonding Limited Voice Performance</h1>
+            </header>
+            <div class="post-body">
+                <p>A few months after my first hospital assessment, I completed a voice-badge assessment on an inpatient floor in late September. This time I led the assessment and wrote the report, which I finalized on October 2, 2026.</p>
+
+                <p>The goal was to evaluate how well the wireless network supports the voice badges clinical staff use throughout the day. The scope covered one floor and a long connecting corridor. I used a Sidekick 2 for the survey and spectrum analysis, along with two badges on a live call: audio played into one while I listened on the other for quality issues.</p>
+
+                <h2>Coverage looked healthy</h2>
+                <p>The initial coverage survey looked good. On 5 GHz, primary signal and SNR met the -65 dBm and 25 dB targets across most of the floor. Based on coverage alone, the badges should have performed well.</p>
+
+                <p>However, the test calls weren't consistently clean, and the packet captures showed clusters of retries in areas with adequate signal. When coverage is good but the medium is congested, the cause is usually not signal strength. It's the number of access points sharing the same channel.</p>
+
+                <h2>What the spectrum showed</h2>
+                <p>A spectrum capture taken near a nurses' station helped confirm this.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/voice-spectrum-5ghz.png" width="997" height="630" alt="5 GHz spectrum analyzer view showing activity only on channels 36 to 48 and 149 to 161, with channels 52 through 144 empty" loading="lazy">
+                    <figcaption>5 GHz spectrum near a nurses' station. All activity is in 36–48 and 149–161. Everything from 52 through 144 is empty.</figcaption>
+                </figure>
+
+                <p>The 5 GHz plan used only eight channels: 36, 40, 44, 48, 149, 153, 157 and 161. In addition, every radio was bonded to 40 MHz. Pairing eight channels leaves four usable channels, which on a floor this dense must be reused repeatedly by access points within range of one another.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/voice-width-5ghz.jpg" width="1825" height="920" alt="Ekahau channel width heatmap of an inpatient floor plan, entirely yellow, indicating 40 MHz channels everywhere on 5 GHz" loading="lazy">
+                    <figcaption>5 GHz channel width across the floor. Yellow indicates 40 MHz, which was in use throughout.</figcaption>
+                </figure>
+
+                <h2>Co-channel interference and utilization</h2>
+                <p>The co-channel interference map showed the result clearly. In the core of the floor, around the nurses' stations and elevator lobbies, a badge could hear six, seven or more APs on its own channel. Every one of those APs and every client attached to them shares the same airtime.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/voice-cci-5ghz.jpg" width="1825" height="920" alt="Ekahau 5 GHz co-channel interference heatmap with large red and gray areas across the center of the floor and the connecting corridor" loading="lazy">
+                    <figcaption>5 GHz co-channel interference. Red is five to six same-channel APs; gray is seven or more.</figcaption>
+                </figure>
+
+                <p>The beacon frames supported this. Access points report their own channel utilization in the QBSS load element, and samples during the walk showed 41%, 44% and 54%. For voice, the target is below 20%. Above about 30% sustained, audio starts to get choppy and calls get missed.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/voice-qbss.png" width="555" height="153" alt="Wireshark detail of a beacon QBSS load element showing channel utilization of 44 percent" loading="lazy">
+                    <figcaption>One AP reporting 44% channel utilization in its own beacon.</figcaption>
+                </figure>
+
+                <p>Transmit power added to the problem. APs were running around 15–18 dBm, so each radio reached farther than it needed to and overlapped more neighbors on the same channel. A badge also transmits at much lower power than that, so it can hear a distant AP well enough to stay connected while the AP struggles to hear it back.</p>
+
+                <h2>Impact on roaming</h2>
+                <p>The roaming captures showed how this affected the badges. Walking the connecting corridor, the badge held on to its AP below -65 dBm, moved to another channel, then came back, with a thick band of upstream retries through the middle of the walk.</p>
+
+                <figure class="post-figure">
+                    <img src="../images/blog/voice-roam.png" width="1178" height="554" alt="Roaming capture graph showing a badge's signal near or below -65 dBm with dense red retry clusters while moving between channels 40 and 153" loading="lazy">
+                    <figcaption>Roaming through the corridor. Blue is the AP-to-badge signal, red bars are retries, and the green line is -65 dBm.</figcaption>
+                </figure>
+
+                <p>Each retry uses additional airtime on a channel that is already shared by many radios. Congestion causes retries, and retries add to the congestion.</p>
+
+                <h2>Additional findings</h2>
+                <p>Channel bonding was the primary issue, but several other findings contributed to it:</p>
+                <ul>
+                    <li><strong>Three basic rates (6, 12 and 24 Mbps).</strong> Beacons went out at 6 Mbps and took more airtime than they needed to, while multicast went out at 24 Mbps and could be missed by badges at the edge of a cell.</li>
+                    <li><strong>APs in the hallways.</strong> Strong corridor signal and lots of overlap, with weaker signal inside the patient rooms where the badges are actually used.</li>
+                    <li><strong>802.11v advertised in the beacons</strong>, even though the controller settings I was given listed it as off. The badges weren't set up to use it. It was a minor finding, but a good reminder to verify settings in the packet capture rather than relying only on the configuration export.</li>
+                </ul>
+
+                <p>Several things were configured well, and the report noted them. The voice SSID, security and VLAN were set up correctly. Multicast worked, QoS tagging was correct in both directions, 802.11k was enabled, and no significant non-Wi-Fi interference was found. The foundation was solid; the limiting factor was available airtime.</p>
+
+                <h2>Recommendations</h2>
+                <p>The primary recommendation was to move 5 GHz to 20 MHz channels, which doubles the usable channels from four to eight on the existing plan. Reducing transmit power would further limit overlap between cells. Adding channels from the unused portion of the spectrum would provide additional capacity for future growth.</p>
+
+                <p>The main takeaway for me was how reasonable 40 MHz looks on a configuration page. Wider channels sound like an improvement, but in a dense hospital environment with low-power voice clients, they cut the number of available channels in half. I expected to look for coverage gaps; the real constraint was capacity, which a signal strength heatmap alone would not have shown.</p>
+
+                <p class="post-disclaimer"><em>Details from this engagement have been generalized to protect client confidentiality. No employer, facility, or vendor is named, and identifying labels have been removed from the images.</em></p>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>© 2026 Justin Schofield. A personal site. Views are my own and do not represent any employer, past or present.</p>
+            <nav aria-label="Footer">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html">Field notes</a>
+                <a href="../contact.html">Contact</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
