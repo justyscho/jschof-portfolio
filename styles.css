@@ -1150,3 +1150,43 @@ p {
         box-shadow: none;
     }
 }
+
+/* RF lab colour key */
+.lab-legend {
+    display: grid;
+    gap: 6px;
+    padding: 14px 4px 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.lab-legend-title {
+    text-transform: uppercase;
+}
+
+.lab-legend-bar {
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid var(--rule);
+}
+
+.lab-legend-ticks {
+    position: relative;
+    height: 14px;
+}
+
+.lab-legend-ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.lab-legend-ticks span:first-child {
+    transform: none;
+}
+
+.lab-legend-ticks span:last-child {
+    transform: translateX(-100%);
+}

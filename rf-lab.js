@@ -493,12 +493,22 @@
         return Number.isFinite(v) ? v : (band === '5' ? 11 : 14);
     }
 
+    const SPREAD = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
+
     function rssiDbm(x, y, ap, band) {
         const ppm = pxPerMeter();
         const distM = Math.max(0.1, Math.hypot(x - ap.x, y - ap.y) / ppm);
         const eirp = txPower(band) + GAIN[band];
-        const walls = wallAttenuation(ap.x, ap.y, x, y, band);
-        return eirp - pathLoss(distM, band) - walls.total - 5;
+        // Signal bends around wall edges and door frames, so wall loss is averaged
+        // (in milliwatts) over rays from a small ring around the AP. This softens the
+        // hard shadow wedges a single straight ray would draw.
+        const r = ppm * 0.7;
+        let mw = 0;
+        SPREAD.forEach(([ox, oy]) => {
+            mw += Math.pow(10, -wallAttenuation(ap.x + ox * r, ap.y + oy * r, x, y, band).total / 10);
+        });
+        const wallLoss = -10 * Math.log10(mw / SPREAD.length);
+        return eirp - pathLoss(distM, band) - wallLoss - 5;
     }
 
     function strengthAt(x, y, band) {
@@ -508,23 +518,36 @@
         return best;
     }
 
-    function dbmToColor(dbm, band, alpha) {
-        const t = Math.min(1, Math.max(0, (dbm + 90) / 55));
-        if (lab.band === 'both' && band === '5') {
-            const r = Math.round(60 + 80 * t);
-            const g = Math.round(80 + 100 * t);
-            return `rgba(${r},${g},255,${alpha * 0.85})`;
+    // Signal strength scale in the style of Ekahau and Hamina: green is strong,
+    // yellow is the -67 dBm design line, red is weak, and below the cutoff the
+    // floor is left uncoloured.
+    const RSSI_CUTOFF = -85;
+    const RSSI_STOPS = [
+        [-35, [0, 128, 60]],
+        [-50, [60, 180, 75]],
+        [-60, [170, 215, 70]],
+        [-67, [250, 225, 60]],
+        [-72, [250, 165, 50]],
+        [-78, [235, 90, 45]],
+        [-85, [205, 40, 45]]
+    ];
+
+    function rampColor(stops, v) {
+        if (v >= stops[0][0]) return stops[0][1];
+        for (let i = 1; i < stops.length; i++) {
+            if (v >= stops[i][0]) {
+                const [v0, c0] = stops[i - 1];
+                const [v1, c1] = stops[i];
+                const p = (v - v1) / (v0 - v1);
+                return [0, 1, 2].map(k => Math.round(c1[k] + (c0[k] - c1[k]) * p));
+            }
         }
-        const stops = [
-            [20, 40, 120], [0, 180, 220], [200, 230, 40],
-            [255, 210, 30], [255, 80, 30], [220, 30, 60]
-        ];
-        const i = Math.min(stops.length - 1, Math.floor(t * (stops.length - 1)));
-        const j = Math.min(stops.length - 1, i + 1);
-        const p = (t * (stops.length - 1)) - i;
-        const r = Math.round(stops[i][0] + (stops[j][0] - stops[i][0]) * p);
-        const g = Math.round(stops[i][1] + (stops[j][1] - stops[i][1]) * p);
-        const b = Math.round(stops[i][2] + (stops[j][2] - stops[i][2]) * p);
+        return stops[stops.length - 1][1];
+    }
+
+    function dbmToColor(dbm, band, alpha) {
+        if (dbm < RSSI_CUTOFF) return 'rgba(0,0,0,0)';
+        const [r, g, b] = rampColor(RSSI_STOPS, dbm);
         return `rgba(${r},${g},${b},${alpha})`;
     }
 
@@ -558,6 +581,33 @@
         canvas.style.cursor = tool === 'erase' ? 'not-allowed' : 'crosshair';
     }
 
+    let heatCanvas = null;
+    const legendEl = document.getElementById('rf-legend');
+
+    // Colour key under the map, matching the active heatmap.
+    function updateLegend() {
+        if (!legendEl) return;
+        const keys = {
+            rssi: { title: 'Signal strength (dBm)', from: RSSI_STOPS[0][0], to: RSSI_CUTOFF, color: v => dbmToColor(v, '2.4', 1), ticks: [-35, -50, -60, -67, -72, -78, -85] },
+            snr: { title: 'SNR (dB)', from: 40, to: 5, color: v => metricToColor(v, 'snr', '2.4', 1), ticks: [40, 30, 25, 20, 10, 5] },
+            cci: { title: 'Co-channel interference (dBm)', from: -50, to: -85, color: v => metricToColor(v, 'cci', '2.4', 1), ticks: [-50, -60, -70, -85] },
+            capacity: { title: 'Capacity headroom (%)', from: 100, to: 0, color: v => metricToColor(v, 'capacity', '2.4', 1), ticks: [100, 75, 50, 25, 0] }
+        };
+        const k = keys[lab.heatmapMode] || keys.rssi;
+        const n = 12;
+        const grad = Array.from({ length: n + 1 }, (_, i) => k.color(k.from + (k.to - k.from) * i / n)).join(',');
+        legendEl.innerHTML = '<span class="lab-legend-title"></span><span class="lab-legend-bar"></span><span class="lab-legend-ticks"></span>';
+        legendEl.querySelector('.lab-legend-title').textContent = k.title + (lab.heatmapMode === 'rssi' ? ' · below ' + RSSI_CUTOFF + ' not shown' : '');
+        legendEl.querySelector('.lab-legend-bar').style.background = 'linear-gradient(to right,' + grad + ')';
+        const tickWrap = legendEl.querySelector('.lab-legend-ticks');
+        k.ticks.forEach(t => {
+            const el = document.createElement('span');
+            el.textContent = t;
+            el.style.left = ((t - k.from) / (k.to - k.from) * 100) + '%';
+            tickWrap.appendChild(el);
+        });
+    }
+
     function draw() {
         const w = canvas.width;
         const h = canvas.height;
@@ -583,34 +633,57 @@
             ensureApChannels();
             lab.apLoads24 = computeApLoads('2.4');
             lab.apLoads5 = computeApLoads('5');
-            const step = 5;
+            const step = 4;
             const mode = lab.heatmapMode;
             const floor = metricFloor(mode);
-            for (let x = 0; x < w; x += step) {
-                for (let y = 0; y < h; y += step) {
+            const cols = Math.ceil(w / step);
+            const rows = Math.ceil(h / step);
+            const off = heatCanvas || (heatCanvas = document.createElement('canvas'));
+            off.width = cols;
+            off.height = rows;
+            const octx = off.getContext('2d');
+            const img = octx.createImageData(cols, rows);
+            const px = img.data;
+            const parse = c => {
+                const m = c.match(/rgba?\(([^)]+)\)/);
+                const p = m ? m[1].split(',').map(Number) : [0, 0, 0, 0];
+                return [p[0], p[1], p[2], p.length > 3 ? p[3] : 1];
+            };
+            const put = (i, c) => {
+                const [r, g, b, a] = parse(c);
+                if (!a) return;
+                // Alpha-over onto whatever is already in the cell.
+                const da = px[i + 3] / 255;
+                const oa = a + da * (1 - a);
+                px[i] = (r * a + px[i] * da * (1 - a)) / oa;
+                px[i + 1] = (g * a + px[i + 1] * da * (1 - a)) / oa;
+                px[i + 2] = (b * a + px[i + 2] * da * (1 - a)) / oa;
+                px[i + 3] = oa * 255;
+            };
+            for (let cy = 0; cy < rows; cy++) {
+                for (let cx = 0; cx < cols; cx++) {
+                    const x = cx * step + step / 2;
+                    const y = cy * step + step / 2;
+                    const i = (cy * cols + cx) * 4;
                     if (lab.band === 'both' && mode === 'rssi') {
-                        const d24 = strengthAt(x, y, '2.4');
-                        const d5 = strengthAt(x, y, '5');
-                        if (d24 > HEAT_FLOOR + 2) {
-                            ctx.fillStyle = dbmToColor(d24, '2.4', 0.38);
-                            ctx.fillRect(x, y, step, step);
-                        }
-                        if (d5 > HEAT_FLOOR + 2) {
-                            ctx.fillStyle = dbmToColor(d5, '5', 0.32);
-                            ctx.fillRect(x, y, step, step);
-                        }
+                        put(i, dbmToColor(strengthAt(x, y, '2.4'), '2.4', 0.4));
+                        put(i, dbmToColor(strengthAt(x, y, '5'), '5', 0.4));
                     } else {
                         const band = lab.band === '5' ? '5' : '2.4';
                         const val = heatValueAt(x, y, band);
-                        const threshold = mode === 'rssi' ? HEAT_FLOOR + 2 : floor + (mode === 'snr' ? 2 : 0);
+                        const threshold = floor + (mode === 'snr' ? 2 : 0);
                         if (mode === 'rssi' || val > threshold || (mode === 'capacity' && val > 0)) {
-                            ctx.fillStyle = metricToColor(val, mode, band, mode === 'rssi' ? 0.48 : 0.5);
-                            ctx.fillRect(x, y, step, step);
+                            put(i, metricToColor(val, mode, band, mode === 'rssi' ? 0.62 : 0.55));
                         }
                     }
                 }
             }
+            octx.putImageData(img, 0, 0);
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(off, 0, 0, cols * step, rows * step);
         }
+        updateLegend();
         ctx.restore();
 
         // Door leaves and swing arcs
