@@ -1190,3 +1190,8 @@ p {
 .lab-legend-ticks span:last-child {
     transform: translateX(-100%);
 }
+
+/* Home page: the RF lab map without its settings column */
+.lab--preview {
+    grid-template-columns: minmax(0, 1fr);
+}

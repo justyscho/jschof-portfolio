@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261211b">
+    <link rel="stylesheet" href="styles.css?v=20261211d">
 </head>
 <body>
     <header class="site-header">
@@ -75,12 +75,33 @@
             </div>
         </section>
 
-        <section class="section" id="rf-lab">
-            <p class="label">02 — RF Lab</p>
-            <div class="section-body">
-                <h2>Place a router. Watch the coverage change.</h2>
-                <p class="muted">A sample home with a predicted Wi-Fi heatmap. Move the access point, add a second one, or change what the walls are made of, and see how the signal reaches each room.</p>
-                <a class="more" href="rf-lab.html">Open the RF Lab →</a>
+        <section class="section section--wide" id="rf-lab">
+            <div class="lab-head">
+                <p class="label">02 — RF Lab</p>
+                <div class="prose">
+                    <h2>Place a router. Watch the coverage change.</h2>
+                    <p class="muted">Click the home to add an access point, or drag the one that's there. <a class="more" href="rf-lab.html">Open the full RF Lab →</a></p>
+                </div>
+            </div>
+
+            <div class="lab lab--preview">
+                <div>
+                    <div class="lab-canvas-wrap">
+                        <canvas id="rf-canvas" width="640" height="400" aria-label="Interactive Wi-Fi coverage simulator on a sample home floor plan"></canvas>
+                        <div class="lab-readout" id="rf-lab-readout" hidden>
+                            <span id="rf-readout-24"></span>
+                            <span id="rf-readout-5"></span>
+                            <span id="rf-readout-walls"></span>
+                        </div>
+                    </div>
+                    <div class="lab-legend" id="rf-legend" aria-hidden="true"></div>
+                    <dl class="lab-stats">
+                        <div><dt>APs</dt><dd id="rf-ap-count">0</dd></div>
+                        <div><dt>2.4 GHz</dt><dd id="rf-cov24">—</dd></div>
+                        <div><dt>5 GHz</dt><dd id="rf-cov5">—</dd></div>
+                        <div><dt>Score</dt><dd id="rf-grade">—</dd></div>
+                    </dl>
+                </div>
             </div>
         </section>
 
@@ -163,6 +184,7 @@
             </nav>
         </div>
     </footer>
+    <script src="rf-lab.js?v=20261211b"></script>
     <script src="nav.js"></script>
 </body>
 </html>
