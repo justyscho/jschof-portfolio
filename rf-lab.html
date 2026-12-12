@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261211b">
+    <link rel="stylesheet" href="styles.css?v=20261211c">
 </head>
 <body>
     <header class="site-header">
@@ -54,9 +54,11 @@
                         <div><dt>5 GHz</dt><dd id="rf-cov5">—</dd></div>
                         <div><dt>Score</dt><dd id="rf-grade">—</dd></div>
                     </dl>
-                    <p class="lab-note">The 2.4 GHz and 5 GHz figures are the share of the home with a strong signal (−67 dBm or better). This is a simplified log-distance model for learning and exploring. It is not a substitute for a real survey.</p>
                 </div>
 
+                <details class="lab-more">
+                    <summary>Settings and how it works</summary>
+                    <p class="lab-note">The 2.4 GHz and 5 GHz figures are the share of the home with a strong signal (−67 dBm or better). This is a simplified log-distance model for learning and exploring. It is not a substitute for a real survey.</p>
                 <div class="lab-side">
                     <div class="lab-field">
                         <span>Heatmap</span>
@@ -118,6 +120,7 @@
 
                     <p class="lab-hint" id="rf-lab-hint" aria-live="polite"></p>
                 </div>
+                </details>
             </div>
         </section>
     </main>
