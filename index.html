@@ -26,7 +26,7 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <a href="blog.html">Field notes</a>
-                <a href="#rf-lab">RF Lab</a>
+                <a href="rf-lab.html">RF Lab</a>
                 <a href="credentials.html">Credentials</a>
                 <a href="contact.html">Contact</a>
             </nav>
@@ -50,7 +50,7 @@
                 <h1>Wireless field notes</h1>
                 <p class="hero-lead">I'm Justin Schofield, a wireless engineer. This is my personal notebook: field notes on 802.11 design and site surveys, and a small RF lab you can try in the browser.</p>
                 <div class="hero-actions">
-                    <a class="cta cta-solid" href="#rf-lab">Try the RF Lab</a>
+                    <a class="cta cta-solid" href="rf-lab.html">Try the RF Lab</a>
                     <a class="cta cta-ghost" href="blog.html">Read field notes</a>
                 </div>
             </div>
@@ -75,96 +75,12 @@
             </div>
         </section>
 
-        <section class="section section--wide" id="rf-lab">
-            <div class="lab-head">
-                <p class="label">02 — RF Lab</p>
-                <div class="prose">
-                    <h2>Place a router. Watch the coverage change.</h2>
-                    <p class="muted">A sample home with a predicted Wi-Fi heatmap. Drag the router to another room, add a second access point, or change what the walls are made of, and see how the signal reaches each room.</p>
-                </div>
-            </div>
-
-            <div class="lab">
-                <div>
-                    <div class="lab-canvas-wrap">
-                        <canvas id="rf-canvas" width="640" height="400" aria-label="Interactive Wi-Fi coverage simulator on a sample home floor plan"></canvas>
-                        <div class="lab-readout" id="rf-lab-readout" hidden>
-                            <span id="rf-readout-24"></span>
-                            <span id="rf-readout-5"></span>
-                            <span id="rf-readout-walls"></span>
-                        </div>
-                    </div>
-                    <div class="lab-legend" id="rf-legend" aria-hidden="true"></div>
-                    <dl class="lab-stats">
-                        <div><dt>APs</dt><dd id="rf-ap-count">0</dd></div>
-                        <div><dt>2.4 GHz</dt><dd id="rf-cov24">—</dd></div>
-                        <div><dt>5 GHz</dt><dd id="rf-cov5">—</dd></div>
-                        <div><dt>Score</dt><dd id="rf-grade">—</dd></div>
-                    </dl>
-                    <p class="lab-note">The 2.4 GHz and 5 GHz figures are the share of the home with a strong signal (−67 dBm or better). This is a simplified log-distance model for learning and exploring. It is not a substitute for a real survey.</p>
-                </div>
-
-                <div class="lab-side">
-                    <div class="lab-field">
-                        <span>Heatmap</span>
-                        <div class="seg" role="group" aria-label="Heatmap mode">
-                            <button type="button" class="active" data-rf-heat="rssi">RSSI</button>
-                            <button type="button" data-rf-heat="snr">SNR</button>
-                            <button type="button" data-rf-heat="cci">Co-channel</button>
-                            <button type="button" data-rf-heat="capacity">Capacity</button>
-                        </div>
-                    </div>
-
-                    <div class="lab-field">
-                        <span>Band</span>
-                        <div class="seg" role="group" aria-label="Frequency band">
-                            <button type="button" class="active" data-rf-band="2.4">2.4 GHz</button>
-                            <button type="button" data-rf-band="5">5 GHz</button>
-                            <button type="button" data-rf-band="both">Both</button>
-                        </div>
-                    </div>
-
-                    <div class="lab-field">
-                        <span>Tool</span>
-                        <div class="seg" role="group" aria-label="Tool">
-                            <button type="button" class="active" data-rf-tool="ap">Place AP</button>
-                            <button type="button" data-rf-tool="wall">Draw wall</button>
-                            <button type="button" data-rf-tool="erase">Erase</button>
-                        </div>
-                    </div>
-
-                    <div class="lab-field">
-                        <label for="rf-wall-material">Wall material (2.4 / 5 GHz loss)</label>
-                        <select id="rf-wall-material">
-                            <option value="glass">Glass (3 / 4.5 dB)</option>
-                            <option value="drywall" selected>Drywall (5 / 7 dB)</option>
-                            <option value="wood">Wood / door (4 / 6 dB)</option>
-                            <option value="brick">Brick (10 / 13 dB)</option>
-                            <option value="concrete">Concrete (16 / 20 dB)</option>
-                            <option value="metal">Metal (22 / 26 dB)</option>
-                        </select>
-                    </div>
-
-                    <div class="lab-inline">
-                        <label>2.4 GHz dBm <input type="number" id="rf-tx24" min="1" max="23" value="14"></label>
-                        <label>5 GHz dBm <input type="number" id="rf-tx5" min="1" max="23" value="11"></label>
-                        <label>Clients / AP <input type="number" id="rf-clients-target" min="5" max="80" value="25"></label>
-                    </div>
-
-                    <dl class="lab-score">
-                        <div><dt>Coverage</dt><dd id="rf-score-pass">—</dd></div>
-                        <div><dt>Co-channel conflicts</dt><dd id="rf-score-cci">—</dd></div>
-                        <div><dt>AP overlap</dt><dd id="rf-score-overlap">—</dd></div>
-                    </dl>
-
-                    <div class="lab-actions">
-                        <button class="btn" id="rf-suggest-aps" type="button">Suggest APs</button>
-                        <button class="btn" id="rf-auto-channels" type="button">Auto channels</button>
-                        <button class="btn" id="rf-clear" type="button">Reset</button>
-                    </div>
-
-                    <p class="lab-hint" id="rf-lab-hint" aria-live="polite"></p>
-                </div>
+        <section class="section" id="rf-lab">
+            <p class="label">02 — RF Lab</p>
+            <div class="section-body">
+                <h2>Place a router. Watch the coverage change.</h2>
+                <p class="muted">A sample home with a predicted Wi-Fi heatmap. Move the access point, add a second one, or change what the walls are made of, and see how the signal reaches each room.</p>
+                <a class="more" href="rf-lab.html">Open the RF Lab →</a>
             </div>
         </section>
 
@@ -247,8 +163,6 @@
             </nav>
         </div>
     </footer>
-
-    <script src="rf-lab.js?v=20261211b"></script>
     <script src="nav.js"></script>
 </body>
 </html>
