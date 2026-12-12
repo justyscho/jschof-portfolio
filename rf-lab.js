@@ -28,6 +28,9 @@
     const EMPTY = '—';
     const MAX_WIDTH = 760;
     const MAX_APS = 12;
+    // Width of the sample home in metres. Large enough that one AP leaves weak
+    // rooms, so there is something to fix by moving it or adding a second.
+    const HOME_WIDTH_M = 22;
     const ASPECT = 400 / 640;
     const GOOD_DBM = -67;
     const HEAT_FLOOR = -92;
@@ -383,7 +386,7 @@
     }
 
     function pxPerMeter() {
-        return canvas.width / 14;
+        return canvas.width / HOME_WIDTH_M;
     }
 
     function fsplDb(dM, freq) {
