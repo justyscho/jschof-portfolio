@@ -549,9 +549,11 @@
     }
 
     function dbmToColor(dbm, band, alpha) {
-        if (dbm < RSSI_CUTOFF) return 'rgba(0,0,0,0)';
+        if (dbm < RSSI_CUTOFF - 3) return 'rgba(0,0,0,0)';
         const [r, g, b] = rampColor(RSSI_STOPS, dbm);
-        return `rgba(${r},${g},${b},${alpha})`;
+        // Fade out over the 3 dB below the cutoff so the edge is soft, not jagged.
+        const fade = Math.min(1, Math.max(0, (dbm - (RSSI_CUTOFF - 3)) / 3));
+        return `rgba(${r},${g},${b},${alpha * fade})`;
     }
 
     function bandCoverage(band) {

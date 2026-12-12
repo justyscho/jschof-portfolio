@@ -1191,7 +1191,7 @@ p {
     transform: translateX(-100%);
 }
 
-/* Home page: the RF lab map without its settings column */
-.lab--preview {
-    grid-template-columns: minmax(0, 1fr);
+/* Home page: the RF lab map inside the section card, without its settings */
+.lab-preview {
+    margin: 20px 0 16px;
 }
